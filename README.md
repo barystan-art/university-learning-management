@@ -25,3 +25,21 @@
 ## Құжаттама
 - [Activity: пәнге тіркелу](docs/analysis/activity-course-registration.png)
 - [Sequence: пәнге тіркелу](docs/analysis/sequence-course-registration.png)
+- [DFD: контекстік диаграмма](docs/analysis/dfd-context.png)
+- [DFD: 0-деңгей](docs/analysis/dfd-level0.png)
+- [DFD: 1-деңгей (2.0 «Студентті пәнге тіркеу»)](docs/analysis/dfd-level1.png)
+- [ERD: деректер моделі](docs/database/erd.png)
+- [SQL: деректер қорының схемасы, тестілік деректер және сұраныстар](docs/database/schema.sql)
+- [SQL сұраныстарының нәтижесі (PostgreSQL 17)](docs/database/query-results.png)
+
+## Деректер моделі
+DFD-дегі әр деректер қоймасы ERD-де және `schema.sql`-де бір кестеге сәйкес келеді.
+
+| DFD қоймасы | Кесте (ERD, SQL) | Мазмұны |
+|---|---|---|
+| D1 | `students` | Студенттер және олардың эдвайзері |
+| D2 | `teachers` | Оқытушылар мен эдвайзерлер |
+| D3 | `courses` | Пәндер каталогы |
+| D4 | `prerequisites` | Пәндердің пререквизиттері (courses M:N courses) |
+| D5 | `registrations` | Пәнге тіркелу өтінімдері |
+| D6 | `enrollments` | Пәнге жазылулар мен бағалар (registrations M:N courses) |
