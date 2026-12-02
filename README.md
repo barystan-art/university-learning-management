@@ -43,3 +43,55 @@ DFD-дегі әр деректер қоймасы ERD-де және `schema.sql`
 | D4 | `prerequisites` | Пәндердің пререквизиттері (courses M:N courses) |
 | D5 | `registrations` | Пәнге тіркелу өтінімдері |
 | D6 | `enrollments` | Пәнге жазылулар мен бағалар (registrations M:N courses) |
+
+## Интерфейс
+- [Навигация диаграммасы (PNG)](docs/ui/navigation.png) · [draw.io файлы](docs/ui/navigation.drawio)
+- [Интерфейсті бағалау](docs/ui/evaluation.md)
+- Экран макеттерінің бастапқы файлдары (HTML): [docs/ui/screens/src](docs/ui/screens/src)
+
+### Экрандар
+| № | Экран | Макет |
+|---|---|---|
+| 01 | Жүйеге кіру | [01-login.png](docs/ui/screens/01-login.png) · [тексеру хабарламалары](docs/ui/screens/01-login-validation.png) |
+| 02 | Басты бет | [02-home.png](docs/ui/screens/02-home.png) |
+| 03 | Пәндер каталогы | [03-catalog.png](docs/ui/screens/03-catalog.png) |
+| 04 | Пәнге тіркелу өтінімі (Sequence формасы) | [04-registration-form.png](docs/ui/screens/04-registration-form.png) · [alt қате тармағы](docs/ui/screens/04-registration-form-error.png) |
+| 05 | Тіркелу өтінімдері (эдвайзер) | [05-advisor-requests.png](docs/ui/screens/05-advisor-requests.png) |
+| 06 | Электрондық журнал (оқытушы) | [06-gradebook.png](docs/ui/screens/06-gradebook.png) |
+| 07 | Профиль | [07-profile.png](docs/ui/screens/07-profile.png) |
+
+### Түстер
+Интерфейсте 5 түс қолданылады (фон — ақ).
+
+| Түс | HEX | Қолданылуы |
+|---|---|---|
+| Көк | `#1F5FAE` | Жоғарғы жолақ, негізгі батырмалар, сілтемелер |
+| Қою сұр | `#3A4452` | Мәтін, жиектер, кесте сызықтары |
+| Сары | `#E0A800` | `status = 'күтуде'` |
+| Жасыл | `#2E8B57` | `status = 'мақұлданды'`, сәтті әрекет хабарламасы, «Мақұлдау» батырмасы |
+| Қызыл | `#C62828` | `status = 'қабылданбады'`, қате және тексеру хабарламалары, «Қабылдамау» батырмасы |
+
+### `registrations.status` мәндерінің түстері
+| `status` (schema.sql) | Түс | Экрандағы көрінісі |
+|---|---|---|
+| `күтуде` | Сары `#E0A800` | 02, 04, 05 экрандарындағы сары белгі |
+| `мақұлданды` | Жасыл `#2E8B57` | 05, 06 экрандарындағы жасыл белгі |
+| `қабылданбады` | Қызыл `#C62828` | 05 экранындағы қызыл белгі |
+
+### Қате хабарламалары
+| Қайда | Жағдай | Хабарлама |
+|---|---|---|
+| 04 Тіркелу өтінімі | Sequence alt `[талаптар орындалмады]`, 422 | «Өтінім жіберілмеді: талаптар орындалмады. IS201 «Деректер қоры» пәніне тіркелу үшін алдымен IS101 «Бағдарламалау негіздері» пәнін өту керек. Не істеу керек: IS201 белгісін алып тастап, IS101-ді таңдаңыз да, қайта жіберіңіз.» |
+| 01 Кіру, «Электрондық пошта» өрісі | Қате формат | «Электрондық пошта форматы қате. Толық мекенжайды енгізіңіз, мысалы: a.ospanov@stud.univ.kz» |
+| 01 Кіру, «Құпиясөз» өрісі | Бос өріс | «Құпиясөз өрісі бос. Құпиясөзді енгізіп, «Кіру» батырмасын қайта басыңыз.» |
+
+### Сәйкестік кестесі
+| Экран | Талап | Кесте | Бағандар |
+|---|---|---|---|
+| 01 Кіру | Т8 | `students`, `teachers` | `email` (құпиясөз университеттің бірыңғай кіру қызметінде (SSO) тексеріледі, деректер моделіне кірмейді) |
+| 02 Басты бет | Т7 | `students`, `registrations`, `enrollments`, `courses` | `full_name`, `advisor_id`; `semester`, `status`, `submitted_at`; `course_id`; `code`, `title`, `credits` |
+| 03 Пәндер каталогы | Т1, Т5 | `courses`, `prerequisites`, `teachers` | `code`, `title`, `credits`, `teacher_id`; `course_id`, `prerequisite_id`; `full_name` |
+| 04 Пәнге тіркелу өтінімі | Т1, Т2 | `registrations`, `enrollments`, `students`, `courses`, `prerequisites` | `student_id`, `semester`, `status`, `submitted_at`; `course_id`; `max_credits`, `advisor_id`; `credits`; `prerequisite_id` |
+| 05 Тіркелу өтінімдері | Т3, Т4 | `registrations`, `enrollments`, `students` | `registration_id`, `student_id`, `semester`, `submitted_at`, `status`, `advisor_comment`; `course_id`; `full_name`, `advisor_id` |
+| 06 Электрондық журнал | Т6 | `enrollments`, `registrations`, `students`, `courses` | `grade`, `registration_id`, `course_id`; `status`; `full_name`, `email`; `code`, `title` |
+| 07 Профиль | Т7, Т8 | `students`, `teachers` | `full_name`, `email`, `enrollment_year`, `max_credits`, `advisor_id`; `full_name`, `email` |
