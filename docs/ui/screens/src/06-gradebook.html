@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>Электрондық журнал</title><style>
+:root{--blue:#1F5FAE;--gray:#3A4452;--yellow:#E0A800;--green:#2E8B57;--red:#C62828;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;min-height:800px;background:#FFFFFF;color:var(--gray);font:15px/1.45 "DejaVu Sans",Arial,sans-serif}
+.top{height:56px;background:var(--blue);color:#FFFFFF;display:flex;align-items:center;padding:0 28px;gap:24px}
+.top .logo{font-weight:bold;font-size:16px}
+.top .sp{flex:1}
+.top a{color:#FFFFFF;text-decoration:none;border:1px solid rgba(255,255,255,.7);padding:5px 12px;border-radius:4px;font-size:13px}
+.wrap{display:flex;min-height:744px;position:relative}
+.side{width:230px;border-right:1px solid rgba(58,68,82,.25);padding:20px 0}
+.side div{padding:10px 24px;font-size:14px}
+.side .on{border-left:4px solid var(--blue);color:var(--blue);font-weight:bold;padding-left:20px}
+.side small{display:block;font-size:11px;opacity:.65}
+.main{flex:1;padding:24px 32px}
+.crumb{font-size:13px;margin-bottom:6px}
+.crumb a{color:var(--blue);text-decoration:none}
+h1{font-size:24px;margin-bottom:4px}
+.sub{font-size:13px;opacity:.75;margin-bottom:18px}
+.btn{display:inline-block;padding:9px 18px;border-radius:4px;font-size:14px;font-weight:bold;border:2px solid var(--blue);color:var(--blue);background:#FFFFFF;margin-right:8px}
+.btn.p{background:var(--blue);color:#FFFFFF}
+.btn.g{background:var(--green);border-color:var(--green);color:#FFFFFF}
+.btn.r{background:#FFFFFF;border-color:var(--red);color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;border-bottom:2px solid var(--gray);padding:8px 10px}
+td{border-bottom:1px solid rgba(58,68,82,.25);padding:8px 10px;vertical-align:top}
+tr.sel td{outline:none;background:rgba(31,95,174,.08)}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:bold;color:#FFFFFF}
+.st-wait{background:var(--yellow);color:var(--gray)}
+.st-ok{background:var(--green)}
+.st-no{background:var(--red)}
+.card{border:1px solid rgba(58,68,82,.35);border-radius:6px;padding:18px 20px;margin-bottom:16px}
+.card h3{font-size:16px;margin-bottom:10px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:bold;font-size:13px;margin-bottom:4px}
+.f .req{color:var(--red)}
+.in{border:1px solid rgba(58,68,82,.5);border-radius:4px;padding:8px 10px;width:100%;font-size:14px;min-height:38px;background:#FFFFFF}
+.in.ro{border-style:dashed;opacity:.85}
+.in.err{border:2px solid var(--red)}
+.msg-err{color:var(--red);font-size:13px;margin-top:4px}
+.hint{font-size:12px;opacity:.7;margin-top:3px}
+.col{font-family:"DejaVu Sans Mono",monospace;font-size:11px;color:var(--blue);font-weight:normal}
+.alert{border:2px solid var(--red);border-left-width:8px;border-radius:4px;padding:12px 16px;margin-bottom:16px}
+.alert b{color:var(--red)}
+.ok{border:2px solid var(--green);border-left-width:8px;border-radius:4px;padding:12px 16px;margin-bottom:16px}
+.ok b{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border:1px solid rgba(58,68,82,.35);border-radius:6px;padding:18px;min-height:100px}
+.tile b{color:var(--blue);display:block;margin-bottom:6px}
+.tile span{font-size:12px;opacity:.75}
+.cb{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid rgba(58,68,82,.2)}
+.box{width:16px;height:16px;border:2px solid var(--gray);border-radius:3px;margin-top:2px;flex:none;text-align:center;line-height:11px;font-size:12px;font-weight:bold}
+.box.x{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+.cb.bad{border:2px solid var(--red);border-radius:4px}
+.row{display:flex;gap:16px}
+.row>*{flex:1}
+.wf{position:absolute;right:14px;top:62px;font-size:11px;opacity:.55}
+</style></head><body><div class="top"><span class="logo">ЖОО оқу процесін басқару АЖ</span><span class="sp"></span><span>Ахметов Ерлан · оқытушы</span><a>⌂ Басты бет</a><a>Шығу</a></div><div class="wrap"><div class="side"><div class="">Басты бет</div><div class="">Пәндер каталогы</div><div class="">Тіркелу өтінімі</div><div class="">Тіркелу өтінімдері<small>эдвайзер, тіркеуші офис</small></div><div class="on">Электрондық журнал<small>оқытушы</small></div><div class="">Профиль</div></div><div class="main"><div class="crumb"><a>Басты бет</a> / Электрондық журнал</div><h1>Электрондық журнал</h1><div class="sub">Экран 06 · Талап Т6 · деректер: enrollments, registrations, students, courses</div>
+<div class="row" style="margin-bottom:14px;max-width:640px">
+ <div class="f"><label>Пән</label><div class="in">IS201 Деректер қоры ▾</div></div>
+ <div class="f"><label>Семестр</label><div class="in">2026-Күз ▾</div></div>
+</div>
+<table>
+<tr><th>Студент <span class="col">students.full_name</span></th><th>Пошта <span class="col">students.email</span></th><th>Өтінім <span class="col">registration_id</span></th><th style="width:200px">Баға 0–100 <span class="col">enrollments.grade</span></th></tr>
+<tr><td>Әлиев Нұрсұлтан</td><td>n.aliyev@stud.univ.kz</td><td>№1 <span class="chip st-ok">мақұлданды</span></td><td><div class="in">88.00</div></td></tr>
+<tr><td>Бекова Аружан</td><td>a.bekova@stud.univ.kz</td><td>№2 <span class="chip st-ok">мақұлданды</span></td><td><div class="in">70.50</div></td></tr>
+</table>
+<div class="hint" style="margin:8px 0 18px">Баға 0-ден 100-ге дейінгі сан болуы керек (CHECK grade BETWEEN 0 AND 100).</div>
+<span class="btn p">Сақтау</span><span class="btn">← Басты бет</span>
+</div></div><div class="wf">Макет (wireframe) · 06-gradebook</div></body></html>
